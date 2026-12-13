@@ -1,0 +1,26 @@
+{
+  "parent": "item/handheld",
+  "overrides": [
+    {
+      "model": "bhc:item/lash_blade",
+      "predicate": {
+        "bhc:easter_egg": 0.1
+      }
+    },
+    {
+      "model": "bhc:item/traverse_blade",
+      "predicate": {
+        "bhc:easter_egg": 0.2
+      }
+    },
+    {
+      "model": "bhc:item/jamiscus_blade",
+      "predicate": {
+        "bhc:easter_egg": 0.3
+      }
+    }
+  ],
+  "textures" : {
+    "layer0" : "bhc:item/blade_of_vitality"
+  }
+}

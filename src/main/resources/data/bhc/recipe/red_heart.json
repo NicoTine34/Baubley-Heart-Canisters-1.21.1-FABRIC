@@ -1,0 +1,19 @@
+{
+  "type": "crafting_shaped",
+  "pattern": [
+    "RRR",
+    "RHR",
+    "RRR"
+  ],
+  "key": {
+    "R": {
+      "item": "bhc:red_heart_melted"
+    },
+    "H": {
+      "tag": "bhc:heart"
+    }
+  },
+  "result": {
+    "id": "bhc:red_heart"
+  }
+}

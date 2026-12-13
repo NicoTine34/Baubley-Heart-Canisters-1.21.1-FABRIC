@@ -1,0 +1,22 @@
+{
+  "type": "crafting_shaped",
+  "pattern": [
+    " W ",
+    "SHS",
+    " W "
+  ],
+  "key": {
+    "W": {
+      "tag": "minecraft:wool"
+    },
+    "S": {
+      "item": "minecraft:string"
+    },
+    "H": {
+      "item": "bhc:yellow_heart"
+    }
+  },
+  "result": {
+    "id": "bhc:yellow_heart_patch"
+  }
+}

@@ -1,0 +1,37 @@
+{
+	"schemaVersion": 1,
+	"id": "bhc",
+	"version": "${version}",
+	"name": "Baubley Heart Canisters",
+	"description": "A fabric port of Baubley Heart Canisters.",
+	"authors": [
+		"JongWasTaken",
+		"Traverse_Joe"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/JongWasTaken/Baubley-Heart-Canisters-Fabric"
+	},
+	"license": "GPLv3",
+	"icon": "assets/bhc/textures/item/red_heart_canister.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+          "pw.smto.bhc.common.BaubleyHeartCanisters"
+		],
+		"client": [
+			"pw.smto.bhc.client.BaubleyHeartCanisters"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=${loader_version}",
+		"minecraft": "~${minecraft_version}",
+		"java": ">=21",
+		"fabric-api": ">=${fabric_version}",
+		"owo-lib": ">=${owo_version}",
+		"trinkets": ">=${trinkets_version}"
+	},
+	"suggests": {
+		"colorful-hearts": "*"
+	}
+}
