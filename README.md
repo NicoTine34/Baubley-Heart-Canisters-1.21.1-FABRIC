@@ -26,7 +26,7 @@ This project makes use of the following third-party libraries:
 The original project uses the GPLv3 license, as stated on [its CurseForge page](https://www.curseforge.com/minecraft/mc-mods/baubley-heart-canisters).  
 Below you will find all needed information to comply with the license:  
 - This project inherits the GPLv3 license.
-- This project is based on [this](https://github.com/Traverse-Joe/Baubley-Heart-Canisters/tree/6b2ad98503e82403cdf9d2dc62d026deede8a8e0) commit.
+- This project is based on [this](https://github.com/JongWasTaken/Baubley-Heart-Canisters-Fabric) commit.
 - Significant changes include changing the mappings to yarn mappings as well as porting to the Fabric mod loader.
 - Building and installation steps are the same as all Fabric mods and do not differ.
   
