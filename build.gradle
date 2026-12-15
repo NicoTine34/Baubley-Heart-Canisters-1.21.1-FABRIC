@@ -58,6 +58,9 @@ dependencies {
 	// trinkets
 	modImplementation "dev.emi:trinkets:${project.trinkets_version}"
 
+	// JEI (optional, only for the info pages)
+	modCompileOnly "mezz.jei:jei-${project.minecraft_version}-fabric-api:${project.jei_version}"
+
 	// forge config api
 	modApi "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${project.fca_version}"
 	include "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${project.fca_version}"

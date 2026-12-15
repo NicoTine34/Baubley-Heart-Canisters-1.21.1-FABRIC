@@ -1,0 +1,7 @@
+{
+  "jei.bhc.drops_from": "Lâché par %1$s (%2$s de chance)",
+  "jei.bhc.looting": "Butin augmente la chance de 10%% par niveau.",
+  "jei.bhc.source.passive": "les créatures passives",
+  "jei.bhc.source.hostile": "les monstres hostiles",
+  "jei.bhc.source.boss": "les boss"
+}

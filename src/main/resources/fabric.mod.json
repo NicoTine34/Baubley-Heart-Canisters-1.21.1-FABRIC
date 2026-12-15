@@ -21,6 +21,9 @@
 		],
 		"client": [
 			"pw.smto.bhc.client.BaubleyHeartCanisters"
+		],
+		"jei_mod_plugin": [
+			"pw.smto.bhc.client.jei.BHCJeiPlugin"
 		]
 	},
 	"depends": {
