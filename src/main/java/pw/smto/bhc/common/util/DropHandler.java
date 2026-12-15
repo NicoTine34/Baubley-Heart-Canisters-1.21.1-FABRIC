@@ -25,7 +25,7 @@ import pw.smto.bhc.common.config.ConfigHandler;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.Random;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class DropHandler {
     public static void onEntityDrop(Entity entity, PlayerEntity player, World world) {
@@ -110,9 +110,7 @@ public class DropHandler {
     }
 
     public static void addWithPercent(List<ItemStack> list, ItemStack stack, double percentage) {
-        Random random = new Random();
-        int percent = (int) (percentage * 100);
-        if (random.nextInt(100) < percent) {
+        if (ThreadLocalRandom.current().nextDouble() < percentage) {
             list.add(stack);
         }
     }

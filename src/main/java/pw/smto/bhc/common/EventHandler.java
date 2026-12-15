@@ -29,7 +29,7 @@ import java.util.concurrent.atomic.AtomicReference;
 public class EventHandler {
     public static void init() {
         ServerEntityEvents.ENTITY_LOAD.register(EventHandler::setStartingHealth);
-        ServerEntityEvents.ENTITY_UNLOAD.register(EventHandler::onItemDrop);
+        ServerLivingEntityEvents.AFTER_DEATH.register(EventHandler::onEntityDeath);
         ServerLivingEntityEvents.ALLOW_DEATH.register(EventHandler::onPlayerDeathEvent);
     }
 
@@ -41,10 +41,13 @@ public class EventHandler {
         }
     }
 
-    public static void onItemDrop(Entity entity, World world) {
-        var player = world.getClosestPlayer(entity,20);
+    public static void onEntityDeath(LivingEntity entity, DamageSource source) {
+        var world = entity.getWorld();
+        if (world.isClient() || entity instanceof PlayerEntity) return;
+        // The killer gets the loot bonus; for other deaths (lava, golems...) the nearest player within 20 blocks does
+        PlayerEntity player = source.getAttacker() instanceof PlayerEntity killer ? killer : world.getClosestPlayer(entity, 20);
         if (player != null) {
-            DropHandler.onEntityDrop(entity,player,world);
+            DropHandler.onEntityDrop(entity, player, world);
         }
     }
 
