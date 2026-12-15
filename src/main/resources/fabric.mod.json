@@ -24,6 +24,9 @@
 		],
 		"jei_mod_plugin": [
 			"pw.smto.bhc.client.jei.BHCJeiPlugin"
+		],
+		"rei_client": [
+			"pw.smto.bhc.client.rei.BHCReiPlugin"
 		]
 	},
 	"depends": {
