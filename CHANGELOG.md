@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0 (Minecraft 1.21.1, Fabric)
+## 1.1.1 (Minecraft 1.21.1, Fabric)
 
 ### Added
 - **Cobblemon support** (optional): wild Pokémon can drop hearts, configured in `config/bhc/cobblemon_drops.json`.
@@ -20,3 +20,5 @@
 
 ### Fixed
 - Removing a heart colour from `drops.json` no longer causes a crash.
+- The Vitality Blade now accepts all sword enchantments (it is part of the `minecraft:swords` tag).
+- The Vigor Bow can be enchanted at the enchanting table even when unbreakable.

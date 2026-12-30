@@ -76,4 +76,8 @@ public class ItemVigorBow extends BowItem implements ExtendedScreenHandlerFactor
     public ItemBladeOfVitality.BladeOfVitalityData getScreenOpeningData(ServerPlayerEntity player) {
         return new ItemBladeOfVitality.BladeOfVitalityData(player.getMainHandStack());
     }
+
+    // Sans durabilité (incassable), la table d'enchantement refuserait l'arc
+    @Override
+    public boolean isEnchantable(ItemStack stack) { return true; }
 }
