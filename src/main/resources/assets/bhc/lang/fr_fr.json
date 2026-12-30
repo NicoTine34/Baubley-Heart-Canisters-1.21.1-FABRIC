@@ -3,5 +3,14 @@
   "jei.bhc.looting": "Butin augmente la chance de 10%% par niveau.",
   "jei.bhc.source.passive": "les créatures passives",
   "jei.bhc.source.hostile": "les monstres hostiles",
-  "jei.bhc.source.boss": "les boss"
+  "jei.bhc.source.boss": "les boss",
+  "item.bhc.vigor_bow": "Arc de vigueur",
+  "container.bhc.vigor_bow": "Arc de vigueur",
+  "tooltip.bhc.vigor_bow": "Accroupi + clic droit pour ouvrir !",
+  "tooltip.bhc.bonus": "+%s dégâts bonus",
+  "tooltip.bhc.heartpulse_belt": "Vitesse, saut et montée des blocs",
+  "item.bhc.red_heartpulse_belt": "Ceinture Heartpulse rouge",
+  "item.bhc.yellow_heartpulse_belt": "Ceinture Heartpulse jaune",
+  "item.bhc.green_heartpulse_belt": "Ceinture Heartpulse verte",
+  "item.bhc.blue_heartpulse_belt": "Ceinture Heartpulse bleue"
 }

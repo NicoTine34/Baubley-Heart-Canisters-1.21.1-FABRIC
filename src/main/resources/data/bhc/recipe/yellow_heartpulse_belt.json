@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "bhc:red_heartpulse_belt"
+  },
+  "base": {
+    "item": "bhc:red_heart_canister"
+  },
+  "addition": {
+    "item": "bhc:yellow_heart_canister"
+  },
+  "result": {
+    "id": "bhc:yellow_heartpulse_belt"
+  }
+}

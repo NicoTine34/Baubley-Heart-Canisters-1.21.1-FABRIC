@@ -1,53 +1,46 @@
 package pw.smto.bhc.common.config;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
+import net.neoforged.neoforge.common.ModConfigSpec.Builder;
+import net.neoforged.neoforge.common.ModConfigSpec.ConfigValue;
 
 public class ConfigHandler {
+   private static final Builder BUILDER = new Builder();
+   private static final Builder SERVER_BUILDER = new Builder();
+   public static final ConfigHandler.General general = new ConfigHandler.General(BUILDER);
+   public static final ConfigHandler.BHCServer server = new ConfigHandler.BHCServer(SERVER_BUILDER);
+   public static final ModConfigSpec configSpec = BUILDER.build();
+   public static final ModConfigSpec serverConfigSpec = SERVER_BUILDER.build();
 
-    public static class General {
-        public final ModConfigSpec.ConfigValue<Integer> heartStackSize;
-        public final ModConfigSpec.ConfigValue<Double> boneDropRate;
-        public final ModConfigSpec.ConfigValue<Double> echoShardDropRate;
-        public final ModConfigSpec.ConfigValue<Double> soulHeartReturnChance;
+   public static class BHCServer {
+      public final ConfigValue<Boolean> allowStartingHeathTweaks;
+      public final ConfigValue<Integer> startingHealth;
 
-        General(ModConfigSpec.Builder builder) {
-            builder.push("General");
-            heartStackSize = builder
-                    .comment("The maximum stacksize for heart canisters, also the maximum amount of full hearts you can get per heart container type")
-                    .define("heartStackSize", 10);
-            boneDropRate = builder
-                    .comment("How often do wither bones Drop? (1.0 = 100 % and 0.0 means 0%)")
-                    .define("boneDropRate", 0.15);
-            echoShardDropRate = builder
-                    .comment("How often do echo shards drop from Warden? (1.0 = 100 % and 0.0 means 0%)")
-                    .define("echoShardDropRate", 0.5);
-            soulHeartReturnChance = builder
-                    .comment("Chance for the Soul Heart to return a Blue Heart Canister after being broken")
-                    .define("soulHeartReturnChance", 1.0);
-            builder.pop();
-        }
-    }
+      BHCServer(Builder builder) {
+         builder.push("Server");
+         this.allowStartingHeathTweaks = builder.comment("Allow Starting Health Tweaks").define("allowStartingHealthTweaks", false);
+         this.startingHealth = builder.comment("Starting Health of Player (Default:20)").define("startingHealth", 20);
+         builder.pop();
+      }
+   }
 
-    public static class BHCServer {
-        public final ModConfigSpec.ConfigValue<Boolean> allowStartingHeathTweaks;
-        public final ModConfigSpec.ConfigValue<Integer> startingHealth;
+   public static class General {
+      public final ConfigValue<Integer> heartStackSize;
+      public final ConfigValue<Double> boneDropRate;
+      public final ConfigValue<Double> echoShardDropRate;
+      public final ConfigValue<Double> soulHeartReturnChance;
 
-        BHCServer(ModConfigSpec.Builder builder) {
-            builder.push("Server");
-            allowStartingHeathTweaks = builder
-                    .comment("Allow Starting Health Tweaks")
-                    .define("allowStartingHealthTweaks", false);
-            startingHealth = builder
-                    .comment("Starting Health of Player (Default:20)")
-                    .define("startingHealth", 20);
-            builder.pop();
-        }
-    }
-
-    private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
-    private static final ModConfigSpec.Builder SERVER_BUILDER = new ModConfigSpec.Builder();
-    public static final General general = new General(BUILDER);
-    public static final BHCServer server = new BHCServer(SERVER_BUILDER);
-    public static final ModConfigSpec configSpec = BUILDER.build();
-    public static final ModConfigSpec serverConfigSpec = SERVER_BUILDER.build();
+      General(Builder builder) {
+         builder.push("General");
+         this.heartStackSize = builder.comment(
+               "The maximum stacksize for heart canisters, also the maximum amount of full hearts you can get per heart container type"
+            )
+            .define("heartStackSize", 10);
+         this.boneDropRate = builder.comment("How often do wither bones Drop? (1.0 = 100 % and 0.0 means 0%)").define("boneDropRate", 0.15);
+         this.echoShardDropRate = builder.comment("How often do echo shards drop from Warden? (1.0 = 100 % and 0.0 means 0%)").define("echoShardDropRate", 0.5);
+         this.soulHeartReturnChance = builder.comment("Chance for the Soul Heart to return a Blue Heart Canister after being broken")
+            .define("soulHeartReturnChance", 1.0);
+         builder.pop();
+      }
+   }
 }

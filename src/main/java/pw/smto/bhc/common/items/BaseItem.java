@@ -1,19 +1,19 @@
 package pw.smto.bhc.common.items;
 
-import net.minecraft.component.type.FoodComponent;
 import net.minecraft.item.Item;
-import pw.smto.bhc.common.BaubleyHeartCanisters;
+import net.minecraft.item.Item.Settings;
+import net.minecraft.component.type.FoodComponent.Builder;
+
 public class BaseItem extends Item {
+   public BaseItem() {
+      super(new Settings());
+   }
 
-    public BaseItem() {
-        super(new Item.Settings());
-    }
+   public BaseItem(int maxCount) {
+      super(new Settings().maxCount(maxCount));
+   }
 
-    public BaseItem(int maxCount) {
-        super(new Item.Settings().maxCount(maxCount));
-    }
-
-    public BaseItem(int hunger, float saturation) {
-        super(new Item.Settings().food(new FoodComponent.Builder().saturationModifier(saturation).alwaysEdible().nutrition(hunger).build()));
-    }
+   public BaseItem(int hunger, float saturation) {
+      super(new Settings().food(new Builder().saturationModifier(saturation).alwaysEdible().nutrition(hunger).build()));
+   }
 }

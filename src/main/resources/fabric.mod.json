@@ -1,43 +1,47 @@
 {
-	"schemaVersion": 1,
-	"id": "bhc",
-	"version": "${version}",
-	"name": "Baubley Heart Canisters",
-	"description": "A fabric port of Baubley Heart Canisters.",
-	"authors": [
-		"JongWasTaken",
-		"Traverse_Joe"
-	],
-	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/JongWasTaken/Baubley-Heart-Canisters-Fabric"
-	},
-	"license": "GPLv3",
-	"icon": "assets/bhc/textures/item/red_heart_canister.png",
-	"environment": "*",
-	"entrypoints": {
-		"main": [
-          "pw.smto.bhc.common.BaubleyHeartCanisters"
-		],
-		"client": [
-			"pw.smto.bhc.client.BaubleyHeartCanisters"
-		],
-		"jei_mod_plugin": [
-			"pw.smto.bhc.client.jei.BHCJeiPlugin"
-		],
-		"rei_client": [
-			"pw.smto.bhc.client.rei.BHCReiPlugin"
-		]
-	},
-	"depends": {
-		"fabricloader": ">=${loader_version}",
-		"minecraft": "~${minecraft_version}",
-		"java": ">=21",
-		"fabric-api": ">=${fabric_version}",
-		"owo-lib": ">=${owo_version}",
-		"trinkets": ">=${trinkets_version}"
-	},
-	"suggests": {
-		"colorful-hearts": "*"
-	}
+  "schemaVersion": 1,
+  "id": "bhc",
+  "version": "${version}",
+  "name": "Baubley Heart Canisters",
+  "description": "A fabric port of Baubley Heart Canisters.",
+  "authors": [
+    "JongWasTaken",
+    "Traverse_Joe"
+  ],
+  "contact": {
+    "homepage": "https://fabricmc.net/",
+    "sources": "https://github.com/JongWasTaken/Baubley-Heart-Canisters-Fabric"
+  },
+  "license": "GPLv3",
+  "icon": "assets/bhc/textures/item/red_heart_canister.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "pw.smto.bhc.common.BaubleyHeartCanisters",
+      "pw.smto.bhc.common.vigor.VigorContent",
+      "pw.smto.bhc.common.util.CobblemonDrops",
+      "pw.smto.bhc.common.util.BladeDurability"
+    ],
+    "client": [
+      "pw.smto.bhc.client.BaubleyHeartCanisters",
+      "pw.smto.bhc.client.VigorClient"
+    ],
+    "jei_mod_plugin": [
+      "pw.smto.bhc.client.jei.BHCJeiPlugin"
+    ],
+    "rei_client": [
+      "pw.smto.bhc.client.rei.BHCReiPlugin"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.14",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": ">=0.116.7",
+    "owo-lib": ">=0.12.15.4",
+    "trinkets": ">=3.10.0"
+  },
+  "suggests": {
+    "colorful-hearts": "*"
+  }
 }
