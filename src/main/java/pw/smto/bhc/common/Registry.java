@@ -14,7 +14,6 @@ import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerType;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
 import net.minecraft.recipe.RecipeSerializer;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
@@ -37,7 +36,7 @@ import pw.smto.bhc.common.util.HeartType;
 
 public class Registry {
    private static final List<Item> ITEM_GROUP = new ArrayList<>();
-   private static ItemStack ITEM_GROUP_ICON = Items.GLASS.getDefaultStack();
+   private static ItemStack ITEM_GROUP_ICON = net.minecraft.item.Items.GLASS.getDefaultStack();
 
    public static void registerAll() {
       FieldRegistrationHandler.register(Registry.Items.class, "bhc", false);
@@ -106,18 +105,18 @@ public class Registry {
       }
 
       public Class<RecipeSerializer<?>> getTargetFieldType() {
-         return RecipeSerializer.class;
+         return (Class<RecipeSerializer<?>>) (Object) RecipeSerializer.class;
       }
    }
 
    public static class ScreenHandlers implements AutoRegistryContainer<ScreenHandlerType<?>> {
-      public static final ScreenHandlerType<BladeOfVitalityContainer> BLADE_OF_VITALITY_CONTAINER = new ExtendedScreenHandlerType(
+      public static final ScreenHandlerType<BladeOfVitalityContainer> BLADE_OF_VITALITY_CONTAINER = new ExtendedScreenHandlerType<BladeOfVitalityContainer, ItemBladeOfVitality.BladeOfVitalityData>(
          BladeOfVitalityContainer::new, ItemBladeOfVitality.BladeOfVitalityData.PACKET_CODEC
       );
-      public static final ScreenHandlerType<HeartAmuletContainer> HEART_AMUlET_CONTAINER = new ExtendedScreenHandlerType(
+      public static final ScreenHandlerType<HeartAmuletContainer> HEART_AMUlET_CONTAINER = new ExtendedScreenHandlerType<HeartAmuletContainer, ItemHeartAmulet.HeartAmuletData>(
          HeartAmuletContainer::new, ItemHeartAmulet.HeartAmuletData.PACKET_CODEC
       );
-      public static final ScreenHandlerType<SoulHeartAmuletContainer> SOUL_HEART_AMUlET_CONTAINER = new ExtendedScreenHandlerType(
+      public static final ScreenHandlerType<SoulHeartAmuletContainer> SOUL_HEART_AMUlET_CONTAINER = new ExtendedScreenHandlerType<SoulHeartAmuletContainer, ItemSoulHeartAmulet.SoulHeartAmuletData>(
          SoulHeartAmuletContainer::new, ItemSoulHeartAmulet.SoulHeartAmuletData.PACKET_CODEC
       );
 
@@ -126,7 +125,7 @@ public class Registry {
       }
 
       public Class<ScreenHandlerType<?>> getTargetFieldType() {
-         return ScreenHandlerType.class;
+         return (Class<ScreenHandlerType<?>>) (Object) ScreenHandlerType.class;
       }
    }
 }
